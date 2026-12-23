@@ -1,0 +1,142 @@
+/* S04 — ATTESA E-TS teaching model */
+.attesa { background: #0b0e0f; border-top: 1px solid var(--line); }
+.attesa-bench { display: grid; grid-template-columns: 1.12fr .88fr; gap: 5vw; align-items: center; max-width: 1550px; margin: 0 auto; }
+.drivetrain-wrap { min-width: 0; }
+.drivetrain-diagram { display: block; width: 100%; max-height: 740px; overflow: visible; }
+.bench-guides { fill: none; stroke: rgba(238,240,235,.075); stroke-width: 1; }
+.chassis-yaw { transform-origin: 300px 340px; transform: rotate(var(--yaw)); transition: transform .18s var(--ease-ui); }
+.chassis-outline { fill: #101415; stroke: #788486; stroke-width: 1.2; }
+.chassis-inner { fill: rgba(142,166,173,.035); stroke: rgba(238,240,235,.24); stroke-width: 1; }
+.glass-line, .engine-block, .transaxle-block { fill: none; stroke: rgba(238,240,235,.25); stroke-width: 1; }
+.drivetrain-diagram text { fill: #899395; font: 9px "IBM Plex Mono", monospace; letter-spacing: .08em; }
+.prop-shaft { stroke: rgba(238,240,235,.28); stroke-width: 5; }
+.torque-path { fill: none; stroke: var(--red); stroke-linecap: round; stroke-dasharray: 7 11; animation: torque-flow var(--flow-time) linear infinite; }
+.rear-path { stroke-width: 4; opacity: var(--rear-opacity); }
+.front-path { stroke-width: 3; opacity: var(--front-opacity); animation-direction: reverse; }
+.axle-path { stroke: var(--red); stroke-width: 2; opacity: .55; }
+.front-axle { opacity: var(--front-opacity); }
+.transfer-node { fill: var(--red); }
+.torque-wheel rect { fill: #090b0c; stroke: #a0aaab; stroke-width: 1.2; transition: stroke .25s; }
+.torque-wheel path { stroke: rgba(238,240,235,.25); }
+.high-slip .torque-wheel rect { stroke: var(--red); }
+.torque-wheel .wheel-value { fill: var(--paper); font-size: 11px; }
+.diagram-direction { fill: var(--titanium) !important; }
+.diagram-legend text { font-size: 8px; }
+.attesa:not(.is-inview) .torque-path { animation-play-state: paused; }
+@keyframes torque-flow { to { stroke-dashoffset: -36; } }
+.attesa-interface { border-top: 1px solid var(--line); }
+.torque-total { padding: 1.4rem 0 2rem; }
+.torque-total > span, .control-label { color: var(--titanium); font: .53rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .12em; }
+.torque-total > div:nth-child(2) { display: flex; align-items: center; justify-content: space-between; margin-top: .5rem; }
+.torque-total strong { min-width: 42%; font: 500 clamp(6rem, 9vw, 10rem)/.9 "Barlow Condensed", sans-serif; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.torque-total strong:last-child { text-align: right; }
+.torque-total i { color: var(--red); font: 300 3rem "Barlow Condensed", sans-serif; font-style: normal; }
+.axle-labels { display: flex; justify-content: space-between; color: var(--titanium); font: .5rem "IBM Plex Mono", monospace; text-transform: uppercase; }
+.torque-bar { display: flex; width: 100%; height: 3px; margin-top: .8rem; background: #222; }
+.torque-bar i { display: block; transition: width .18s var(--ease-ui); }
+.torque-bar i:first-child { background: var(--red); }
+.torque-bar i:last-child { background: #b9c2c2; }
+.surface-control { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.surface-control > div { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 1rem; }
+.surface-control button { display: flex; flex-direction: column; gap: .35rem; padding: .85rem 1rem; border: 1px solid var(--line); border-right: 0; background: transparent; color: var(--titanium); cursor: pointer; text-align: left; transition: background .25s, color .25s; }
+.surface-control button:last-child { border-right: 1px solid var(--line); }
+.surface-control button strong { font: 500 1.25rem "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.surface-control button small { font: .48rem "IBM Plex Mono", monospace; }
+.surface-control button[aria-pressed="true"] { background: var(--paper); color: var(--carbon); }
+.attesa-sliders { padding: .5rem 0 1rem; border-top: 1px solid var(--line); }
+.attesa-sliders label { display: block; padding: 1rem 0; }
+.attesa-sliders label > span { display: flex; justify-content: space-between; margin-bottom: .8rem; color: var(--titanium); font: .53rem "IBM Plex Mono", monospace; text-transform: uppercase; }
+.attesa-sliders label b { color: var(--paper); font-weight: 400; }
+.attesa-sliders input { appearance: none; width: 100%; height: 2px; background: linear-gradient(90deg, var(--red) 0 var(--value), rgba(238,240,235,.16) var(--value) 100%); cursor: ew-resize; }
+.attesa-sliders input::-webkit-slider-thumb { appearance: none; width: 10px; height: 18px; border: 1px solid var(--paper); border-radius: 0; background: var(--graphite); }
+.attesa-sliders input::-moz-range-thumb { width: 10px; height: 18px; border: 1px solid var(--paper); border-radius: 0; background: var(--graphite); }
+.attesa-interpretation { padding: 1.4rem 0; border-top: 1px solid var(--line); }
+.attesa-interpretation > span { color: var(--red); font: .48rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .1em; }
+.attesa-interpretation h3 { margin: .6rem 0; font: 500 2rem "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.attesa-interpretation p { max-width: 440px; margin: 0; color: var(--titanium); font-size: .7rem; line-height: 1.7; }
+.attesa-bottom { display: flex; align-items: start; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.attesa-bottom > button { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; border: 0; background: transparent; color: var(--titanium); cursor: pointer; font: .5rem "IBM Plex Mono", monospace; text-transform: uppercase; }
+.attesa-bottom details { max-width: 300px; color: var(--titanium); font: .52rem/1.6 "IBM Plex Mono", monospace; text-align: right; }
+.attesa-bottom summary { color: var(--paper); cursor: pointer; text-transform: uppercase; }
+.attesa-bottom details p { margin-top: .8rem; text-align: left; }
+
+/* S05 — Chassis and control bench */
+.control { background: #080a0b; }
+.control-bench { display: grid; grid-template-columns: 210px minmax(350px, 1fr) minmax(250px, 340px); gap: 3vw; align-items: center; min-height: 620px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.control-selectors { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+.control-selectors button { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: .5rem; align-items: center; min-height: 86px; padding: 1rem 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--titanium); cursor: pointer; text-align: left; transition: color .25s, padding .35s var(--ease-ui); }
+.control-selectors button span { font: .5rem "IBM Plex Mono", monospace; }
+.control-selectors button strong { font: 500 1.35rem "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.control-selectors button i { position: absolute; left: 0; bottom: -1px; width: 0; height: 2px; background: var(--red); transition: width .45s var(--ease-out); }
+.control-selectors button[aria-pressed="true"] { color: var(--paper); padding-left: .6rem; }
+.control-selectors button[aria-pressed="true"] i { width: 100%; }
+.mechanism-wrap { min-width: 0; }
+.mechanism-diagram { display: block; width: 100%; max-height: 570px; animation: mechanism-in .55s var(--ease-out) both; }
+.mechanism-diagram g { fill: none; stroke: #899496; stroke-width: 1.2; }
+.mechanism-diagram .mechanism-guides { stroke: rgba(238,240,235,.08); stroke-dasharray: 2 6; }
+.mechanism-diagram text { fill: #7f898b; stroke: none; font: 9px "IBM Plex Mono", monospace; letter-spacing: .06em; }
+.mechanism-diagram .active-part { stroke: var(--red); stroke-width: 2; }
+.mechanism-diagram .flow-line { stroke: var(--red); stroke-dasharray: 5 6; }
+.mechanism-diagram .caliper { fill: rgba(215,25,32,.15); stroke: var(--red); stroke-width: 2; }
+.mechanism-diagram .coil { stroke: #c1c7c6; stroke-width: 2; }
+.mechanism-diagram .mode-handle { fill: #2a3031; stroke: var(--paper); transition: y .4s var(--ease-out), fill .25s; }
+.mechanism-diagram .mode-active .mode-handle { fill: var(--red); stroke: var(--red); }
+.mechanism-diagram .mode-active > text { fill: var(--red); }
+@keyframes mechanism-in { from { opacity: 0; transform: scale(.92) rotate(-2deg); clip-path: inset(12%); } to { opacity: 1; transform: scale(1) rotate(0); clip-path: inset(0); } }
+.control-description { animation: description-in .45s var(--ease-out) both; }
+.control-description > span { color: var(--red); font: .52rem/1.5 "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
+.control-description h3 { margin: 1rem 0; font: 500 clamp(2.7rem, 4vw, 4.7rem)/.9 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.control-description p { color: #a2abac; font-size: .73rem; line-height: 1.85; }
+.control-description > strong { display: block; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); font: 400 .55rem/1.6 "IBM Plex Mono", monospace; text-transform: uppercase; }
+@keyframes description-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+.r-mode-bench { display: grid; grid-template-columns: .65fr 1.35fr .65fr; gap: 3vw; margin-top: 6rem; }
+.r-mode-intro > span, .setup-result > span { color: var(--red); font: .5rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .1em; }
+.r-mode-intro h3 { margin: .8rem 0; font: 500 2.4rem "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.r-mode-intro p, .setup-result p { color: var(--titanium); font-size: .65rem; line-height: 1.7; }
+.r-switches { display: grid; grid-template-columns: repeat(3, 1fr); }
+.r-switches > button { padding: 0 1.2rem; border: 0; border-left: 1px solid var(--line); background: transparent; cursor: pointer; text-align: left; }
+.r-switches > button:last-child { border-right: 1px solid var(--line); }
+.r-switches > button > span { display: block; min-height: 2.5rem; color: var(--titanium); font: .48rem/1.5 "IBM Plex Mono", monospace; text-transform: uppercase; }
+.r-switches > button > div { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 50px; height: 160px; margin: 1rem auto 0; padding: .6rem 0; border: 1px solid var(--line); }
+.r-switches > button i { position: absolute; left: 7px; right: 7px; bottom: 7px; height: 52px; background: #282e2f; transition: transform .4s var(--ease-out), background .25s; }
+.r-switches > button strong { position: relative; z-index: 1; margin-top: auto; margin-bottom: 1.2rem; font: .48rem "IBM Plex Mono", monospace; }
+.r-switches > button[aria-checked="true"] i { background: var(--red); transform: translateY(-86px); }
+.r-switches > button[aria-checked="true"] strong { margin: 1.2rem 0 auto; }
+.setup-result { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+.setup-result strong { display: block; margin: .8rem 0; font: 500 1.8rem/1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.setup-result small { color: var(--paper); font: .5rem "IBM Plex Mono", monospace; text-transform: uppercase; }
+
+@media (max-width: 1050px) {
+  .control-bench { grid-template-columns: 170px 1fr; }
+  .control-description { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; padding: 0 0 2rem; }
+  .control-description h3 { grid-row: 2; }
+  .control-description p { grid-column: 2; grid-row: 1 / 3; }
+  .control-description > strong { grid-column: 1 / -1; margin-top: 0; }
+  .r-mode-bench { grid-template-columns: 1fr 1.7fr; }
+  .setup-result { grid-column: 1 / -1; padding: 1.5rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 800px) {
+  .attesa-bench { grid-template-columns: 1fr; }
+  .drivetrain-diagram { max-height: 650px; }
+  .attesa-interface { max-width: 600px; width: 100%; margin: 0 auto; }
+  .r-mode-bench { grid-template-columns: 1fr; }
+  .r-switches { margin-top: 2rem; }
+}
+@media (max-width: 600px) {
+  .torque-total strong { font-size: 7rem; }
+  .attesa-bottom { flex-direction: column; }
+  .attesa-bottom details { text-align: left; }
+  .control-bench { grid-template-columns: 1fr; gap: 1rem; padding-top: 1rem; }
+  .control-selectors { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .control-selectors button { min-height: 66px; padding-right: .5rem; }
+  .control-selectors button strong { font-size: 1.1rem; }
+  .mechanism-diagram { max-height: 430px; }
+  .control-description { grid-column: auto; display: block; }
+  .control-description p { margin-top: 1rem; }
+  .r-switches > button { padding: 0 .5rem; }
+  .r-switches > button > span { font-size: .42rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .torque-path { animation: none; stroke-dasharray: none; }
+  .chassis-yaw { transform: none; }
+}

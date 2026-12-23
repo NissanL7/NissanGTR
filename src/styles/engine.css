@@ -1,0 +1,153 @@
+/* S02 — Takumi clean room */
+.takumi { background: #0a0d0e; overflow: hidden; }
+.takumi-layout { display: grid; grid-template-columns: .58fr 1.42fr; gap: 5vw; align-items: center; }
+.takumi-copy { position: relative; z-index: 2; }
+.technical-kicker { display: block; margin-bottom: 1.5rem; color: var(--red); font: .58rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .15em; }
+.takumi-copy h3 { margin: 0 0 2rem; font: 500 clamp(4rem, 6.5vw, 7.5rem)/.84 "Barlow Condensed", sans-serif; letter-spacing: -.04em; text-transform: uppercase; }
+.takumi-copy .reveal > p { max-width: 390px; color: #aab2b2; font-size: .78rem; line-height: 1.9; }
+.takumi-note { margin-top: 3.5rem; padding: 1rem 0 0 1.5rem; border-top: 1px solid var(--line); border-left: 2px solid var(--red); }
+.takumi-note span { font: 500 1.15rem "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.takumi-note p { margin: .4rem 0 0; color: var(--titanium); font-size: .68rem; }
+.takumi-photo-wrap { position: relative; }
+.takumi-photo-wrap.reveal { clip-path: inset(0 100% 0 0); transform: translateX(40px); }
+.takumi-photo-wrap.reveal.is-visible { clip-path: inset(0); transform: translateX(0); }
+.takumi-photo { height: min(68vw, 730px); max-height: 72vh; min-height: 520px; overflow: hidden; background: var(--graphite); }
+.takumi-photo img { width: 100%; height: 110%; object-fit: cover; object-position: 52% center; transform: translateY(calc((var(--visible) - .5) * -40px)) scale(1.025); filter: brightness(.85) contrast(1.04); }
+.photo-index { position: absolute; right: 0; bottom: -1.7rem; color: var(--titanium); font: .48rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .12em; }
+.engine-annotation { position: absolute; left: -12%; top: 23%; display: flex; align-items: center; width: 38%; color: var(--paper); font: .5rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .12em; }
+.engine-annotation i { position: relative; flex: 1; height: 1px; margin-right: .7rem; background: var(--red); transform-origin: left; animation: annotation-draw 1s 1s var(--ease-out) both; }
+.engine-annotation i::before { content: ""; position: absolute; left: 0; top: -3px; width: 7px; height: 7px; border: 1px solid var(--red); border-radius: 50%; }
+.engine-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 6rem 0 0 25%; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.engine-facts span { display: flex; flex-direction: column; gap: .55rem; }
+.engine-facts small { color: var(--titanium); font: .5rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .12em; }
+.engine-facts strong { font: 500 .72rem/1.5 "IBM Plex Mono", monospace; }
+@keyframes annotation-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Full-bleed scroll film between clean room and dynamometer */
+.velocity-film { height: 240svh; background: var(--carbon); }
+.velocity-sticky { position: sticky; top: 0; height: 100svh; min-height: 580px; overflow: hidden; }
+.velocity-photo { position: absolute; inset: -4%; transform: translate3d(calc(var(--progress) * -4%), 0, 0) scale(calc(1.02 + var(--progress) * .48)); transform-origin: 58% 55%; will-change: transform; }
+.velocity-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(calc(var(--progress) * .7)) brightness(calc(.58 - var(--progress) * .22)) contrast(1.1); }
+.velocity-shutters { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.velocity-shutters i { position: absolute; top: 0; bottom: 0; width: 50%; background: #080a0b; }
+.velocity-shutters i:first-child { left: 0; transform: translateX(calc(-100% + var(--progress) * 88%)); border-right: 1px solid rgba(255,255,255,.13); }
+.velocity-shutters i:last-child { right: 0; transform: translateX(calc(100% - var(--progress) * 88%)); border-left: 1px solid rgba(255,255,255,.13); }
+.velocity-scan { position: absolute; z-index: 2; top: 0; bottom: 0; left: calc(var(--progress) * 100%); width: 1px; background: var(--red); opacity: calc(1 - var(--progress)); box-shadow: 0 0 20px rgba(215,25,32,.35); }
+.velocity-copy { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; }
+.velocity-copy > div { position: absolute; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: end; width: 84vw; opacity: 0; transform: translateY(45px); transition: opacity .4s, transform .7s var(--ease-out); }
+.velocity-copy > div.active { opacity: 1; transform: translateY(0); }
+.velocity-copy span { grid-column: 1; align-self: start; margin: 0 0 1rem .5vw; color: var(--titanium); font: .65rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .18em; }
+.velocity-copy strong { grid-column: 1 / -1; font: 500 clamp(12rem, 35vw, 38rem)/.65 "Barlow Condensed", sans-serif; letter-spacing: -.06em; text-align: center; }
+.velocity-copy p { grid-column: 2; max-width: 280px; margin: 2rem 0 0; color: #c0c5c3; font-size: .72rem; line-height: 1.7; text-align: right; }
+.velocity-frame-count { position: absolute; z-index: 4; left: 4.5vw; top: 7rem; color: var(--red); font: .6rem "IBM Plex Mono", monospace; letter-spacing: .15em; }
+.velocity-rule { position: absolute; z-index: 4; left: 4.5vw; right: 4.5vw; bottom: 3rem; height: 1px; background: var(--line); }
+.velocity-rule i { display: block; width: calc(var(--progress) * 100%); height: 1px; background: var(--red); }
+
+/* S03 — Working dynamometer */
+.dynamometer { background: #080a0b; }
+.dyno-shell { border: 1px solid rgba(238,240,235,.19); background: #0b0e0f; box-shadow: 0 35px 100px rgba(0,0,0,.35); }
+.dyno-statusbar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; padding: 1rem 1.4rem; border-bottom: 1px solid var(--line); color: var(--titanium); font: .52rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .1em; }
+.dyno-statusbar > span:first-child { display: flex; align-items: center; gap: .6rem; }
+.dyno-statusbar > span:first-child i { width: 5px; height: 5px; border-radius: 50%; background: #687173; }
+.dyno-statusbar > span.live { color: var(--paper); }
+.dyno-statusbar > span.live i { background: var(--red); box-shadow: 0 0 10px rgba(215,25,32,.6); }
+.dyno-statusbar > span:last-child { justify-self: end; color: var(--paper); font-variant-numeric: tabular-nums; }
+.dyno-main { display: grid; grid-template-columns: 310px 1fr; min-height: 400px; }
+.tach-panel { position: relative; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--line); overflow: hidden; }
+.tach { width: 95%; overflow: visible; }
+.tach-track, .tach-value, .tach-redline { fill: none; stroke-width: 3; }
+.tach-track { stroke: rgba(238,240,235,.13); }
+.tach-redline { stroke: rgba(215,25,32,.45); stroke-width: 5; }
+.tach-value { stroke: var(--paper); transition: stroke-dasharray .04s linear; }
+.tach-tick { stroke: rgba(238,240,235,.35); stroke-width: 1; }
+.rpm-readout { position: absolute; left: 0; right: 0; top: 45%; display: flex; flex-direction: column; align-items: center; }
+.rpm-readout strong { font: 500 3.5rem/.9 "Barlow Condensed", sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.rpm-readout span { margin-top: .5rem; color: var(--titanium); font: .52rem "IBM Plex Mono", monospace; letter-spacing: .15em; text-transform: uppercase; }
+.gear-readout { position: absolute; left: 1.5rem; bottom: 1.3rem; display: flex; align-items: baseline; gap: .8rem; }
+.gear-readout span { color: var(--titanium); font: .5rem "IBM Plex Mono", monospace; text-transform: uppercase; }
+.gear-readout strong { color: var(--red); font: 500 2.4rem "Barlow Condensed", sans-serif; }
+.curve-panel { min-width: 0; padding: 1.5rem 1.5rem .5rem; }
+.curve-legend { display: flex; gap: 1.5rem; align-items: center; color: var(--titanium); font: .48rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
+.curve-legend span:last-child { margin-left: auto; }
+.curve-legend .power::before, .curve-legend .torque::before { content: ""; display: inline-block; width: 14px; height: 2px; margin: 0 .5rem 2px 0; background: var(--red); }
+.curve-legend .torque::before { background: var(--steel); }
+.dyno-curve { width: 100%; height: auto; overflow: visible; }
+.dyno-curve text { fill: #717b7d; font: 10px "IBM Plex Mono", monospace; }
+.curve-grid { stroke: rgba(238,240,235,.09); stroke-width: 1; }
+.torque-line, .power-line { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.torque-line { stroke: var(--steel); }
+.power-line { stroke: var(--red); }
+.curve-markers line { stroke: rgba(238,240,235,.28); stroke-width: 1; stroke-dasharray: 3 4; }
+.curve-markers circle { stroke: #0b0e0f; stroke-width: 2; }
+.torque-dot { fill: var(--steel); }
+.power-dot { fill: var(--red); }
+.dyno-telemetry { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.dyno-telemetry > div { padding: 1.4rem; border-right: 1px solid var(--line); }
+.dyno-telemetry > div:last-child { border: 0; }
+.dyno-telemetry small { display: block; margin-bottom: .6rem; color: var(--titanium); font: .48rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .09em; }
+.dyno-telemetry strong { font: 500 2rem "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+.dyno-telemetry strong span { color: var(--titanium); font: .55rem "IBM Plex Mono", monospace; }
+.dyno-controls { display: grid; grid-template-columns: 1.3fr auto .65fr; gap: 2rem; align-items: center; padding: 1.7rem; }
+.throttle-control label { display: flex; justify-content: space-between; margin-bottom: 1rem; font: .55rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .1em; }
+.throttle-control label span { color: var(--titanium); }
+.throttle-control label strong { color: var(--red); font-weight: 400; }
+.throttle-control input { appearance: none; width: 100%; height: 3px; margin: .6rem 0; background: linear-gradient(90deg, var(--red) 0 var(--value), rgba(238,240,235,.17) var(--value) 100%); cursor: ew-resize; }
+.throttle-control input::-webkit-slider-thumb { appearance: none; width: 12px; height: 26px; border: 1px solid var(--paper); border-radius: 0; background: #111516; }
+.throttle-control input::-moz-range-thumb { width: 12px; height: 26px; border: 1px solid var(--paper); border-radius: 0; background: #111516; }
+.range-labels { display: flex; justify-content: space-between; color: #687173; font: .45rem "IBM Plex Mono", monospace; text-transform: uppercase; }
+.run-controls { display: flex; gap: .6rem; }
+.run-controls button, .shift-controls button { border: 1px solid var(--line); background: transparent; cursor: pointer; transition: background .2s, border-color .2s; }
+.run-button { display: flex; align-items: center; gap: .7rem; min-width: 140px; padding: 1rem 1.2rem; background: var(--red) !important; border-color: var(--red) !important; font-size: .67rem; text-transform: uppercase; letter-spacing: .07em; }
+.run-button:hover { background: #b91219 !important; }
+.reset-button { display: flex; align-items: center; gap: .5rem; padding: 1rem; color: var(--titanium); font-size: .6rem; }
+.shift-controls { display: flex; align-items: stretch; gap: .5rem; }
+.shift-controls .mode-button { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; padding: .7rem; text-align: left; }
+.mode-button span { color: var(--titanium); font: .45rem "IBM Plex Mono", monospace; text-transform: uppercase; }
+.mode-button strong { font: 500 .7rem "IBM Plex Mono", monospace; }
+.shift-controls > div { display: flex; }
+.shift-controls > div button { width: 34px; display: grid; place-items: center; }
+.shift-controls button:disabled { opacity: .25; cursor: not-allowed; }
+.model-disclaimer { max-width: 850px; margin: 1.5rem 0 0 auto; color: #778182; font: .55rem/1.75 "IBM Plex Mono", monospace; }
+
+@media (max-width: 1000px) {
+  .takumi-layout { grid-template-columns: .75fr 1.25fr; gap: 3vw; }
+  .dyno-main { grid-template-columns: 250px 1fr; }
+  .dyno-controls { grid-template-columns: 1fr auto; }
+  .shift-controls { grid-column: 1 / -1; }
+  .dyno-telemetry > div { padding: 1rem; }
+}
+@media (max-width: 720px) {
+  .takumi-layout { grid-template-columns: 1fr; }
+  .takumi-copy { padding-bottom: 2rem; }
+  .takumi-copy h3 { font-size: 4.6rem; }
+  .takumi-photo { min-height: 440px; height: 65vh; }
+  .engine-annotation { left: 0; top: 1rem; width: 70%; padding: .5rem; background: rgba(7,9,9,.7); }
+  .engine-facts { grid-template-columns: 1fr; margin: 4rem 0 0; gap: 1.5rem; }
+  .velocity-copy > div { width: 90vw; grid-template-columns: 1fr; }
+  .velocity-copy strong { font-size: 48vw; }
+  .velocity-copy p { grid-column: 1; justify-self: end; max-width: 230px; }
+  .velocity-frame-count { left: 1.25rem; }
+  .velocity-rule { left: 1.25rem; right: 1.25rem; }
+  .dyno-statusbar { grid-template-columns: 1fr auto; }
+  .dyno-statusbar > span:nth-child(2) { display: none; }
+  .dyno-main { grid-template-columns: 1fr; }
+  .tach-panel { min-height: 285px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .tach { max-width: 270px; }
+  .curve-panel { padding: 1.2rem .5rem .5rem; }
+  .curve-legend { padding: 0 .6rem; gap: .8rem; }
+  .curve-legend span:last-child { display: none; }
+  .dyno-telemetry { grid-template-columns: repeat(2, 1fr); }
+  .dyno-telemetry > div { border-bottom: 1px solid var(--line); }
+  .dyno-telemetry > div:last-child { grid-column: 1 / -1; }
+  .dyno-controls { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.2rem; }
+  .run-controls, .run-button { flex: 1; }
+  .shift-controls { grid-column: auto; }
+  .model-disclaimer { font-size: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .velocity-film { height: 100svh; }
+  .velocity-photo { transform: none; }
+  .velocity-shutters, .velocity-scan { display: none; }
+  .velocity-copy > div { transition: none; }
+  .takumi-photo img { transform: none; }
+}
